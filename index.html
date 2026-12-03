@@ -4,6 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Link de WhatsApp</title>
+
+  <!-- Favicon base por defecto -->
+  <link id="favicon" rel="icon" type="image/webp" href="whatsapp.webp" />
+<script>
+  (() => {
+    const img = new Image();
+    img.src = "whatsapp.webp";
+    img.onload = () => {
+      const size = 64;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, size, size);
+
+      const pad = 8;
+      ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
+
+      const link = document.getElementById("favicon");
+      if (link) {
+        link.type = "image/png";
+        link.href = canvas.toDataURL("image/png");
+      }
+    };
+  })();
+</script>
   <style>
     @property --angulo {
       syntax: "<angle>";
